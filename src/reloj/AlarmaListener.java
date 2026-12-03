@@ -10,6 +10,6 @@ import java.util.EventListener;
  *
  * @author v
  */
-public interface AlarmListener extends EventListener {
+public interface AlarmaListener extends EventListener {
     void alarmaActivada(AlarmaEvent evt);
 }

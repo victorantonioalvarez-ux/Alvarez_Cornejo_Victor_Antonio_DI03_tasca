@@ -30,6 +30,8 @@ public class RelojDigital extends JLabel implements Serializable {
     private int minutoAlarma = 0;
     private String mensajeAlarma = "RING RING";
     
+    private boolean alarmaDisparada = false;
+    
     public RelojDigital() {
         Timer timer = new Timer();
         timer.schedule(new TimerTask() {
