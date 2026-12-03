@@ -69,4 +69,22 @@ public class RelojDigital extends JLabel implements Serializable {
         }
         this.minutoAlarma = minutoAlarma;
     }
+    
+    public void addAlarmaListener(AlarmaListener l){
+        listenerList.add(AlarmaListener.class, l);
+    }
+    
+    public void removeAlarmaListener(AlarmaListener l){
+        listenerList.remove(AlarmaListener.class, l);
+    }
+    
+    protected void fireAlarmaActivada(){
+        AlarmaEvent evt = new AlarmaEvent(horaAlarma, minutoAlarma, mensajeAlarma, this);
+        Object[] listeners = listenerList.getListenerList();
+        for(int i = listeners.length - 2; i >= 0; i -= 2){
+            if (listeners[i] == AlarmaListener.class) {
+            ((AlarmaListener) listeners[i + 1]).alarmaActivada(evt);
+        }
+        }
+    }
 }
