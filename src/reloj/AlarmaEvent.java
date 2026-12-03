@@ -10,13 +10,13 @@ import java.util.EventObject;
  *
  * @author v
  */
-public class AlarmEvent extends EventObject{
+public class AlarmaEvent extends EventObject{
     
     private final int hora;
     private final int minuto;
     private final String mensaje;
 
-    public AlarmEvent(int hora, int minuto, String mensaje, Object source) {
+    public AlarmaEvent(int hora, int minuto, String mensaje, Object source) {
         super(source);
         this.hora = hora;
         this.minuto = minuto;
