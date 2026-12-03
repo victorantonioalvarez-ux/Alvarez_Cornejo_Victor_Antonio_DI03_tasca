@@ -24,7 +24,12 @@ public class RelojDigital extends JLabel implements Serializable {
 
     private SimpleDateFormat sdf24h = new SimpleDateFormat("HH:mm:ss");
     private SimpleDateFormat sdf12h = new SimpleDateFormat("hh:mm:ss a");
-
+    
+    private boolean alarmaActiva = false;
+    private int horaAlarma = 0;
+    private int minutoAlarma = 0;
+    private String mensajeAlarma = "RING RING";
+    
     public RelojDigital() {
         Timer timer = new Timer();
         timer.schedule(new TimerTask() {
@@ -49,5 +54,17 @@ public class RelojDigital extends JLabel implements Serializable {
         this.formato24 = formato24;
     }
 
+    public void setHoraAlarma(int horaAlarma){
+        if(horaAlarma < 0 || horaAlarma > 23){
+            throw new IllegalArgumentException("La hora debe estar entre 0 y 23");
+        }
+        this.horaAlarma = horaAlarma;
+    }
     
+    public void setMinutoAlarma(int minutoAlarma){
+        if(minutoAlarma < 0 || minutoAlarma > 59){
+            throw new IllegalArgumentException("La hora debe estar entre 0 y 59");
+        }
+        this.minutoAlarma = minutoAlarma;
+    }
 }
