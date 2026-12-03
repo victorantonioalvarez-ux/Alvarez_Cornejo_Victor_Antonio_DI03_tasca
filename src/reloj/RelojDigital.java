@@ -1,5 +1,7 @@
 package reloj;
 
+import java.awt.Color;
+import java.awt.Font;
 import java.io.Serializable;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -7,6 +9,7 @@ import java.util.Date;
 import java.util.TimerTask;
 import javax.swing.JLabel;
 import java.util.Timer;
+import javax.swing.BorderFactory;
 import javax.swing.SwingUtilities;
 
 /*
@@ -32,6 +35,14 @@ public class RelojDigital extends JLabel implements Serializable {
     private boolean alarmaDisparada = false;
 
     public RelojDigital() {
+        
+        setOpaque(true);
+        setBackground(Color.BLACK);
+        setForeground(Color.WHITE);
+        setFont(new Font("Monospaced", Font.BOLD, 26));
+        setHorizontalAlignment(CENTER);
+        setBorder(BorderFactory.createEmptyBorder(15, 30, 15, 30));
+        
         Timer timer = new Timer();
         timer.schedule(new TimerTask() {
             @Override
