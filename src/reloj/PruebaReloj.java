@@ -4,12 +4,14 @@
  */
 package reloj;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author v
  */
 public class PruebaReloj extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PruebaReloj.class.getName());
 
     /**
@@ -17,6 +19,9 @@ public class PruebaReloj extends javax.swing.JFrame {
      */
     public PruebaReloj() {
         initComponents();
+        relojDigital1.addAlarmaListener(evt -> {
+            JOptionPane.showMessageDialog(this, evt.getMensaje());
+        });
     }
 
     /**
@@ -33,6 +38,9 @@ public class PruebaReloj extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        relojDigital1.setHoraAlarma(18);
+        relojDigital1.setMinutoAlarma(31);
+
         jCheckBoxTimeFormat.setText("Cambiar Fromato");
         jCheckBoxTimeFormat.addActionListener(this::jCheckBoxTimeFormatActionPerformed);
 
@@ -41,20 +49,21 @@ public class PruebaReloj extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(51, 51, 51)
-                .addComponent(jCheckBoxTimeFormat)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(109, Short.MAX_VALUE)
-                .addComponent(relojDigital1, javax.swing.GroupLayout.PREFERRED_SIZE, 229, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(318, 318, 318))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(51, 51, 51)
+                        .addComponent(jCheckBoxTimeFormat))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(relojDigital1, javax.swing.GroupLayout.PREFERRED_SIZE, 229, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(82, 82, 82))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(35, 35, 35)
+                .addGap(41, 41, 41)
                 .addComponent(relojDigital1, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jCheckBoxTimeFormat)
                 .addContainerGap(118, Short.MAX_VALUE))
         );
